@@ -2,6 +2,16 @@
 
 A Commander kiadásainak változásai. A verziószám a Commanderé, nem a Double Commanderé; a kiadások a [GitHub Releases](https://github.com/Tenax84/commander/releases) oldalon érhetők el.
 
+## [1.5.0] – 2026-11-30
+
+### Új
+
+- **Rendszermappák a meghajtólistában:** a meghajtógomb legördülő listájában a meghajtók után az Asztal, a Letöltések, a Dokumentumok, a Képek, a Képernyőképek és a Képernyőfelvételek mappa is szerepel, a Windows által használt névvel és ikonnal, így egy kattintással elérhetők. Az átirányított (pl. OneDrive-ba áthelyezett) mappákat is megtalálja; ami nem létezik, az nem jelenik meg. A meghajtósor gombjai és a betűs gyorsbillentyűk nem változtak.
+
+### Változott
+
+- A program mindenhol a Commander verziószámát mutatja (ablakcím, Névjegy, az exe fájltulajdonságai, hibanapló) a Double Commanderé helyett, „alpha” utótag és revíziószám nélkül.
+
 ## [1.4.0] – 2026-11-18
 
 ### Új
@@ -103,6 +113,7 @@ A Commander első kiadása: a Double Commander 1.3.0 alpha (fejlesztői ág) Win
 - Nincs fekete villanás minimalizált állapotból visszaállításkor.
 - Automatikus frissítés: induláskor a program megnézi, van-e újabb kiadás a GitHubon, és kérésre telepíti.
 
+[1.5.0]: https://github.com/Tenax84/commander/releases/tag/v1.5.0
 [1.4.0]: https://github.com/Tenax84/commander/releases/tag/v1.4.0
 [1.3.3]: https://github.com/Tenax84/commander/releases/tag/v1.3.3
 [1.3.2]: https://github.com/Tenax84/commander/releases/tag/v1.3.2

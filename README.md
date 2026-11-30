@@ -37,7 +37,7 @@ A frissítő a `settings\` mappához nem nyúl.
 - **Világos téma** minden esetben, indítóképernyő nélkül.
 - **TC-s ikontéma** (`tcstyle`) a felső eszköztárhoz; az összes többi ikont a DC alaptémájától örökli. A felső eszköztáron a TC alapértelmezett gombjai vannak, a középső eszköztár be van kapcsolva.
 - **Eszköztárak és keretek:** fehér hátterű eszköztárak elválasztó vonalakkal, a menüsor jobb szélén a „Súgó”, a „Lapok” és a „Kedvencek” menü helyett „Start” menü. A fülsor csak akkor látszik, ha egynél több fül van nyitva; amíg rejtve van, a panel körül nincs keret.
-- **Meghajtósor és útvonal:** a meghajtóválasztó TC-szerű lenyíló mező, mellette a szabad hely, előtte a `[kötetcímke]` balra igazítva. A meghajtóbetű kisbetűs (`c:\`), az útvonal után `*.*` maszk áll, az útvonal-fejléc TC-s színeket kap.
+- **Meghajtósor és útvonal:** a meghajtóválasztó TC-szerű lenyíló mező, mellette a szabad hely, előtte a `[kötetcímke]` balra igazítva. A meghajtóbetű kisbetűs (`c:\`), az útvonal után `*.*` maszk áll, az útvonal-fejléc TC-s színeket kap. A meghajtóválasztó listájában a meghajtók után az Asztal, a Letöltések, a Dokumentumok, a Képek, a Képernyőképek és a Képernyőfelvételek mappa is szerepel.
 - **Fájllista:** 9 pontos normál betű, 16 px-es ikonok, világoskék kurzor fekete betűvel és kurzorkerettel. A Név oszlop kitölti a panelt, a mappák elöl állnak, és a rejtett és rendszerfájlok is látszanak.
 - **Formátumok:** a méretek bájtban vagy k-ban jelennek meg, a dátum `yyyy.mm.dd hh:nn` formátumú, az attribútumok `rahs` formában (`-a--`) látszanak, a mappák mérete helyén `<DIR>` áll.
 - **Funkcióbillentyű-sor:** `F3 Nézőke` formájú feliratok, egyforma széles gombok, F9 gomb nélkül.
