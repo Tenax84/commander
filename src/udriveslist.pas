@@ -135,7 +135,11 @@ implementation
 
 uses
   StdCtrls, Graphics, LCLProc, LazUTF8,
-  uPixMapManager, uOSUtils, uDCUtils, uOSForms, uGlobs;
+  uPixMapManager, uOSUtils, uDCUtils, uOSForms, uGlobs
+{$IFDEF MSWINDOWS}
+  , uSpecialFolderDrives
+{$ENDIF}
+  ;
 
 const
   DriveIconSize = 16;
@@ -591,6 +595,17 @@ begin
 
       Cells[2, RowNr] := GetDriveLabelOrStatus(Drive);
       Cells[3, RowNr] := Drive^.FileSystem;
+{$IFDEF MSWINDOWS}
+      // Total Commander style: special folder (Desktop, Downloads, etc.) row
+      if IsSpecialFolderDrive(Drive) then
+      begin
+        if Columns.Items[2].Visible then
+          Cells[1, RowNr] := ''
+        else
+          Cells[1, RowNr] := Drive^.DriveLabel;
+        Cells[3, RowNr] := '';
+      end;
+{$ENDIF}
 
       // Display free space only for some drives
       // (removable, network, etc. may be slow).

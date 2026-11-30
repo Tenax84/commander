@@ -759,6 +759,10 @@ type
        can be used, because the user can do only one menu popup at a time. }
     FDropParams: TDropParams;
     FDrivesListPopup: TDrivesListPopup;
+{$IFDEF MSWINDOWS}
+    // Total Commander style: drives + special folders for the drives list drop down
+    FDrivesComboList: TDrivesList;
+{$ENDIF}
     FOperationsPanel: TOperationsPanel;
     FSyncChangeParent: Boolean;
     FSyncChangeDir: String;
@@ -1013,7 +1017,8 @@ uses
   fOptionsToolbarBase, fOptionsToolbarMiddle, fEditor, uColumns, StrUtils, uSysFolders,
   uColumnsFileView, dmHigh, uFileSourceOperationMisc, uTCStyle, uWfxPluginFileSource
 {$IFDEF MSWINDOWS}
-  , uShellFileSource, uNetworkThread, uMyWindows, uRestoreFlicker, uNetPathProbe, uFindEx, uClipboard
+  , uShellFileSource, uNetworkThread, uMyWindows, uRestoreFlicker, uNetPathProbe, uFindEx, uClipboard,
+  uSpecialFolderDrives
 {$ENDIF}
 {$IFDEF DARWIN}
   , uCocoaModernFormConfig, uNetPathProbe, uClipboard
@@ -2176,6 +2181,9 @@ begin
   CloseNotebook(RightTabs);
 
   FreeAndNil(DrivesList);
+{$IFDEF MSWINDOWS}
+  FreeAndNil(FDrivesComboList);
+{$ENDIF}
 
 {$IF (DEFINED(LCLQT) or DEFINED(LCLQT5) or DEFINED(LCLQT6)) and not DEFINED(MSWINDOWS)}
   QObject_hook_destroy(QEventHook);
@@ -5506,7 +5514,22 @@ begin
   DrivesList.Add(Drive);
 
   // create drives drop down menu
+{$IFDEF MSWINDOWS}
+  // Total Commander style: special folders after the drives in the drop down.
+  // Drive indexes stay the same as in DrivesList.
+  FDrivesComboList.Free;
+  FDrivesComboList := TDrivesList.Create;
+  for I:= 0 to DrivesList.Count - 1 do
+  begin
+    New(Drive);
+    Drive^ := DrivesList[I]^;
+    FDrivesComboList.Add(Drive);
+  end;
+  AddSpecialFolderDrives(FDrivesComboList);
+  FDrivesListPopup.UpdateDrivesList(FDrivesComboList);
+{$ELSE}
   FDrivesListPopup.UpdateDrivesList(DrivesList);
+{$ENDIF}
 
   // create drives left/right panels
   if gDriveBar1 then
@@ -7653,7 +7676,11 @@ end;
 procedure TfrmMain.DriveListDriveSelected(Sender: TObject; ADriveIndex: Integer;
   APanel: TFilePanelSelect);
 begin
+{$IFDEF MSWINDOWS}
+  SetPanelDrive(APanel, FDrivesComboList.Items[ADriveIndex], True);
+{$ELSE}
   SetPanelDrive(APanel, DrivesList.Items[ADriveIndex], True);
+{$ENDIF}
 end;
 
 procedure TfrmMain.DriveListClose(Sender: TObject);
