@@ -103,7 +103,8 @@ implementation
 
 uses
 {$IF DEFINED(MSWINDOWS)}
-  Clipbrd, Windows, ActiveX, Dialogs, DCOSUtils, uOleDragDrop, fMain, uShellContextMenu, uOSForms
+  Clipbrd, Windows, ActiveX, Dialogs, DCOSUtils, uOleDragDrop, fMain, uShellContextMenu, uOSForms,
+  Graphics, DCClassesUtf8, uFileSystemFileSource, uShowMsg, uLng
 {$ELSEIF DEFINED(UNIX_not_DARWIN)}
   Clipbrd, LCLIntf
 {$ELSEIF DEFINED(DARWIN)}
@@ -624,6 +625,99 @@ end;
 
 
 {$IFDEF MSWINDOWS}
+// Total Commander style: save an image from the clipboard as a PNG file
+// into the folder of the active panel. Returns False if there is no image.
+// The clipboard must not be open when calling this function.
+function PasteImageToFile: Boolean;
+var
+  CF_PNG: UINT;
+  hData: HGLOBAL;
+  pData: Pointer;
+  FileName: String;
+  CopyNumber: Integer;
+  Saved: Boolean = False;
+  Stream: TFileStreamEx;
+  Picture: TPicture;
+  Png: TPortableNetworkGraphic;
+begin
+  CF_PNG:= RegisterClipboardFormat('PNG');
+  Result:= IsClipboardFormatAvailable(CF_PNG) or
+           IsClipboardFormatAvailable(CF_DIB) or
+           IsClipboardFormatAvailable(CF_BITMAP);
+  if not Result then Exit;
+
+  with frmMain do
+  begin
+    if not ActiveFrame.FileSource.IsClass(TFileSystemFileSource) then
+    begin
+      msgWarning(rsMsgErrNotSupported);
+      Exit;
+    end;
+
+    // paste.png, paste(2).png, ... regardless of the duplicate naming option
+    FileName:= ActiveFrame.CurrentRealPath + 'paste.png';
+    CopyNumber:= 1;
+    while mbFileSystemEntryExists(FileName) do
+    begin
+      Inc(CopyNumber);
+      FileName:= ActiveFrame.CurrentRealPath + 'paste(' + IntToStr(CopyNumber) + ').png';
+    end;
+    try
+      // Prefer the PNG format (browsers, image editors): keeps transparency
+      if IsClipboardFormatAvailable(CF_PNG) and OpenClipboard(0) then
+      try
+        hData:= GetClipboardData(CF_PNG);
+        if hData <> 0 then
+        begin
+          pData:= GlobalLock(hData);
+          if pData <> nil then
+          try
+            Stream:= TFileStreamEx.Create(FileName, fmCreate);
+            try
+              Stream.WriteBuffer(pData^, GlobalSize(hData));
+              Saved:= True;
+            finally
+              Stream.Free;
+            end;
+          finally
+            GlobalUnlock(hData);
+          end;
+        end;
+      finally
+        CloseClipboard;
+      end;
+
+      // Bitmap (screenshots, Print Screen)
+      if not Saved then
+      begin
+        Picture:= TPicture.Create;
+        Png:= TPortableNetworkGraphic.Create;
+        try
+          Picture.Assign(Clipboard);
+          if Picture.Graphic = nil then
+            raise Exception.Create(rsMsgErrNotSupported);
+          Png.Assign(Picture.Graphic);
+          Stream:= TFileStreamEx.Create(FileName, fmCreate);
+          try
+            Png.SaveToStream(Stream);
+          finally
+            Stream.Free;
+          end;
+        finally
+          Png.Free;
+          Picture.Free;
+        end;
+      end;
+
+      ActiveFrame.Reload;
+      ActiveFrame.SetActiveFile(FileName);
+    except
+      on E: Exception do
+        msgError(rsMsgErrECreate + ' ' + FileName + LineEnding + E.Message);
+    end;
+  end;
+end;
+
 function PasteFromClipboard(out ClipboardOp: TClipboardOperation; out filenames:TStringList):Boolean;
 var
   hGlobalBuffer: HGLOBAL;
@@ -779,7 +873,9 @@ begin
       with frmMain do
       begin
         CloseClipboard;
-        uShellContextMenu.PasteFromClipboard(Handle, ActiveFrame.CurrentPath);
+        // Total Commander style: paste an image as a PNG file
+        if not PasteImageToFile then
+          uShellContextMenu.PasteFromClipboard(Handle, ActiveFrame.CurrentPath);
         Exit(False);
       end;
     end;
