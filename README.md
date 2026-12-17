@@ -46,6 +46,7 @@ A frissítő a `settings\` mappához nem nyúl.
 ### Kezelés
 
 - **Gépelés:** a sima gépelés a parancssorba kerül, az Alt+betű gyorskeresést indít, mint a TC-ben. A Ctrl+E az előző parancsot hívja elő. A parancssori `cd` a relatív útvonalat (`alma\korte`, `..\x`) az aktív panel mappájához képest értelmezi; ha a célpont fájl, a program a mappájába lép, és kijelöli a fájlt. Ha a vágólapon fájl van, a parancssorba beillesztve (Ctrl+V, Shift+Insert) a fájl teljes útvonala kerül.
+- **Kép beillesztése:** ha a vágólapon kép van, a Ctrl+V az aktív panel mappájába menti `paste.png` néven.
 - **Átnevezés kattintással:** a már kijelölt fájl nevére kattintva a név szerkeszthetővé válik (lassú dupla kattintás), mint a TC-ben.
 - **Gyorskeresés és szűrés:** a gyorskereső mezőjében a Ctrl+S a keresés és a szűrés között vált; a program megjegyzi a választott módot.
 - **Alt+F4:** kilépés a programból.

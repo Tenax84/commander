@@ -2,6 +2,12 @@
 
 A Commander kiadásainak változásai. A verziószám a Commanderé, nem a Double Commanderé; a kiadások a [GitHub Releases](https://github.com/Tenax84/commander/releases) oldalon érhetők el.
 
+## [1.6.0] – 2026-12-17
+
+### Új
+
+- **Kép beillesztése fájlként:** ha a vágólapon kép van (pl. Print Screen vagy Win+Shift+S képernyőkép, böngészőből vagy képszerkesztőből másolt kép), a Ctrl+V (Szerkesztés → Beillesztés) az aktív panel mappájába menti `paste.png` néven, és a kurzort ráállítja. Ha már van ilyen fájl, `paste(2).png`, `paste(3).png` stb. lesz a neve. A böngészőből másolt képek átlátszósága megmarad. Archívumban és FTP-n a program figyelmeztet, hogy ott nem lehet képet beilleszteni.
+
 ## [1.5.0] – 2026-11-30
 
 ### Új
@@ -113,6 +119,7 @@ A Commander első kiadása: a Double Commander 1.3.0 alpha (fejlesztői ág) Win
 - Nincs fekete villanás minimalizált állapotból visszaállításkor.
 - Automatikus frissítés: induláskor a program megnézi, van-e újabb kiadás a GitHubon, és kérésre telepíti.
 
+[1.6.0]: https://github.com/Tenax84/commander/releases/tag/v1.6.0
 [1.5.0]: https://github.com/Tenax84/commander/releases/tag/v1.5.0
 [1.4.0]: https://github.com/Tenax84/commander/releases/tag/v1.4.0
 [1.3.3]: https://github.com/Tenax84/commander/releases/tag/v1.3.3
